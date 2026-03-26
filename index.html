@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroBoard - The World's Sky in Your Pocket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050a14;
+            --accent-color: #00f2fe;
+            --accent-glow: rgba(0, 242, 254, 0.5);
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон (Табло) */
+        #board-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.15;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .board-line {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            white-space: nowrap;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        /* Затемнение для фона, чтобы текст читался */
+        #bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Используем ваш баннер на фоне с сильным затемнением */
+            background: linear-gradient(180deg, rgba(5, 10, 20, 0.9) 0%, rgba(5, 10, 20, 0.95) 100%), url('banner.jpg') center/cover no-repeat;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* Стилизация AeroBoard */
+        .brand-a,
+        .brand-b {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Шапка */
+        header {
+            width: 100%;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            background: rgba(5, 10, 20, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Ваш логотип в шапке */
+        .main-logo {
+            height: 45px;
+            width: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* Главный экран */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Кнопка Amazon */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--text-main);
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .cta-button:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .amazon-icon {
+            height: 24px;
+            width: auto;
+        }
+
+        /* Футер */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-logo {
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="board-container"></div>
+    <div id="bg-overlay"></div>
+
+    <header>
+        <div class="container">
+            <div class="logo-wrap">
+                <img src="logo.png" alt="AeroBoard Logo" class="main-logo">
+                <div class="logo-text"><span class="brand-a">A</span>ero<span class="brand-b">B</span>oard</div>
+            </div>
+            <div style="color: var(--accent-color); font-weight: 600;">Flight Tracker</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>The World's Sky in Your Pocket</h1>
+            <p>Track flights in real-time, explore airport schedules, and book your stay seamlessly. Join the new era of
+                aviation tracking.</p>
+
+            <a href="https://www.amazon.com/gp/product/B0GTN3KSWN" class="cta-button" target="_blank">
+                <img src="logo.png" alt="Icon" class="amazon-icon">
+                Get it on Amazon Appstore
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Contact Support: aeroboardvip@gmail.com</p>
+            <p style="margin-top: 10px;">&copy; 2026 <span class="brand-a">A</span>ero<span class="brand-b">B</span>oard
+                Dev.</p>
+        </div>
+    </footer>
+
+    <script>
+        const container = document.getElementById('board-container');
+        const rows = 25;
+        const airports = ['JFK', 'LHR', 'DXB', 'SIN', 'CDG', 'HND', 'SFO', 'SYD', 'FRA', 'AMS'];
+        const statuses = ['ON TIME', 'BOARDING', 'DELAYED', 'DEPARTED', 'LANDED'];
+
+        function genFlight() {
+            const code = String.fromCharCode(65 + Math.floor(Math.random() * 26)) + String.fromCharCode(65 + Math.floor(Math.random() * 26));
+            return code + Math.floor(100 + Math.random() * 899);
+        }
+
+        function generateLine() {
+            const dep = airports[Math.floor(Math.random() * airports.length)];
+            let arr = airports[Math.floor(Math.random() * airports.length)];
+            while (arr === dep) arr = airports[Math.floor(Math.random() * airports.length)];
+            const flight = genFlight();
+            const status = statuses[Math.floor(Math.random() * statuses.length)];
+            const gate = Math.floor(Math.random() * 30) + 'A';
+            return `${dep}>${arr}  ${flight.padEnd(6)}  G${gate.padEnd(3)}  ${status}`;
+        }
+
+        for (let i = 0; i < rows; i++) {
+            const line = document.createElement('div');
+            line.className = 'board-line';
+            line.id = `line-${i}`;
+            line.textContent = generateLine();
+            container.appendChild(line);
+        }
+
+        function updateBoard() {
+            const rowIndex = Math.floor(Math.random() * rows);
+            const row = document.getElementById(`line-${rowIndex}`);
+            row.style.opacity = 0.3;
+            setTimeout(() => {
+                row.textContent = generateLine();
+                row.style.opacity = 1;
+            }, 100);
+            setTimeout(updateBoard, 800 + Math.random() * 1500);
+        }
+        updateBoard();
+    </script>
+</body>
+
+</html>
